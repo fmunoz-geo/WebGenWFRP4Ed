@@ -156,6 +156,7 @@ function createPDF() {
 }
 async function showCustomDialog(message, buttonLabels = ['Yes', 'No']) {
   return new Promise((resolve) => {
+    const previousFocus = document.activeElement;
     const customDialog = document.getElementById('customDialog');
     const customDialogText = document.getElementById('customDialogText');
     const customDialogButtons = document.getElementById('customDialogButtons');
@@ -169,15 +170,18 @@ async function showCustomDialog(message, buttonLabels = ['Yes', 'No']) {
       button.textContent = label;
       button.onclick = () => {
         customDialog.style.display = 'none';
+        if (previousFocus) previousFocus.focus();
         resolve(index);
       };
       customDialogButtons.appendChild(button);
     });
     customDialog.style.display = 'block';
+    if (customDialogButtons.firstElementChild) customDialogButtons.firstElementChild.focus();
   });
 }
 async function showSelectionDialog(options, title) {
   return new Promise((resolve) => {
+    const previousFocus = document.activeElement;
     const dialog = document.getElementById('selectionDialog');
     const form = document.getElementById('selectionForm');
     const submitButton = document.getElementById('selectionDialogSubmit');
@@ -212,10 +216,16 @@ async function showSelectionDialog(options, title) {
     submitButton.onclick = () => {
       dialog.style.display = 'none';
       const selectedIndex = parseInt(form.elements['selection'].value, 10);
+      if (previousFocus) previousFocus.focus();
       resolve(selectedIndex);
     };
 
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      submitButton.click();
+    };
     dialog.style.display = 'block';
+    if (form.elements.length > 0) form.elements[0].focus();
   });
 }
 // ["WS","BS","S","T","I","Ag","Dex","Int","WP","Fel","M","W"];
@@ -2342,13 +2352,13 @@ return 1;
 </div>
 <input type="button" value="Print / Save as PDF"
   id="btPrint" onclick ="createPDF()" />
-<div id="customDialog" class="custom-dialog">
+<div id="customDialog" class="custom-dialog" role="dialog" aria-labelledby="customDialogText">
   <div class="custom-dialog-content">
     <p id="customDialogText"></p>
     <div id="customDialogButtons" class="custom-dialog-buttons"></div>
   </div>
 </div>
-<div id="selectionDialog" class="custom-dialog" style="display: none;">
+<div id="selectionDialog" class="custom-dialog" role="dialog" aria-labelledby="selectionDialogTitle" style="display: none;">
   <div class="custom-dialog-content">
     <p id="selectionDialogTitle">Select an option:</p>
     <form id="selectionForm">
