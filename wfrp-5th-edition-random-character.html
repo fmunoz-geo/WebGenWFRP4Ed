@@ -1586,7 +1586,7 @@ var AnyTalents = [ ["Acute Sense (Any one)","Acute Sense (Vision)","Acute Sense 
 ["Master Tradesman (Any one)","Master Tradesman (Apthecary)","Master Tradesman (Cook)"],
 ["Resistant (Any one)", "Resistance(Chaos)", "Resistance(Disease)", "Resistance(Poison)"] ,
 ["Savant (Any one)", "Savant (Medicine)", "Savant (Law)"],
-["Strider (Any one)", "Strider (Coastal)", "Strider (Deserts)", "Strider (Marshes)", "Strider (Rocky)", "Strider (Tundra)", "Strider (Woodlands)"]
+["Striding Gait (Any one)", "Striding Gait (Coastal)", "Striding Gait (Deserts)", "Striding Gait (Marshes)", "Striding Gait (Rocky)", "Striding Gait (Tundra)", "Striding Gait (Woodlands)"]
 ];
 /* Grouped skills to select random group*/
 var AnySkills = [ 
@@ -1940,10 +1940,10 @@ function parseTalent2Stats (TalentArray) {
 }
 async function parseTalentAny(TalentArray) {
     for (let x = 0; x < TalentArray.length; x++) {
-        if (TalentArray[x].indexOf("(Any one)") > -1) {
+        if (/\(any one\)/i.test(TalentArray[x])) {
             for (let y = 0; y < AnyTalents.length; y++) {
                 // Ensure AnyTalents[y] is defined and has at least one element
-                if (AnyTalents[y] && AnyTalents[y].length > 0 && TalentArray[x].localeCompare(AnyTalents[y][0]) === 0) {
+                if (AnyTalents[y] && AnyTalents[y].length > 0 && TalentArray[x].toLowerCase() === AnyTalents[y][0].toLowerCase()) {
                     if (document.getElementById("choiceCheck").checked) {
                         // Create a list of talents to select from, removing duplicates
                         let TalentsToSelect = [...new Set(AnyTalents[y].slice(1))]; // Remove duplicates
@@ -1971,11 +1971,11 @@ async function parseTalentAny(TalentArray) {
 }
 async function parseSkillAny(SkillArray) {
     for (let x = 0; x < SkillArray.length; x++) {
-        if (SkillArray[x].indexOf("(Any one)") > -1) {
+        if (/\(any one\)/i.test(SkillArray[x])) {
             console.log(`Processing skill: ${SkillArray[x]}`);
             for (let y = 0; y < AnySkills.length; y++) {
                 console.log(`Checking AnySkills[${y}]:`, AnySkills[y]);
-                if (AnySkills[y] && AnySkills[y].length > 0 && SkillArray[x].localeCompare(AnySkills[y][0]) === 0) {
+                if (AnySkills[y] && AnySkills[y].length > 0 && SkillArray[x].toLowerCase() === AnySkills[y][0].toLowerCase()) {
                     console.log(`Match found for ${SkillArray[x]} in AnySkills[${y}]`);
                     if (document.getElementById("choiceCheck").checked) {
                         let SkillsToSelect = [...new Set(AnySkills[y].slice(1))];
