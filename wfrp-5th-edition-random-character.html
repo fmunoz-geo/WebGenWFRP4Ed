@@ -65,8 +65,25 @@ th.career-stat {
   background-color: #444;
   color: white;
 }
+@media (max-width: 600px) {
+  .custom-dialog-content {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-height: 85vh;
+  }
+
+  .custom-dialog-buttons {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  #statsB {
+    overflow-x: auto;
+  }
+}
 </style>
-<head><title>WFRP 5th Edition Random character</title>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WFRP 5th Edition Random character</title>
 <script>
 //<![CDATA[
 function roll1d10(){

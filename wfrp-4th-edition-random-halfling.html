@@ -65,8 +65,25 @@ th.career-stat {
   background-color: #444;
   color: white;
 }
+@media (max-width: 600px) {
+  .custom-dialog-content {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-height: 85vh;
+  }
+
+  .custom-dialog-buttons {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  #statsB {
+    overflow-x: auto;
+  }
+}
 </style>
-<head><title>WFRP 4th Edition Random Halfling character</title>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WFRP 4th Edition Random Halfling character</title>
 <script>
 //<![CDATA[
 function roll1d10(){
@@ -98,7 +115,8 @@ function createPDF () {
 	style = style + "</style>";
 	// CREATE A WINDOW OBJECT.
 	var win = window.  open ('', '', 'height=700,width=700');
-	win.document.write('<html><head>');
+	win.document.write('<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+');
 	win.document.write('<title>Profile</title>');  // <title> FOR PDF HEADER.
 	win.document.write(style);  // ADD STYLE INSIDE THE HEAD TAG.
 	win.document.write('</head>');
