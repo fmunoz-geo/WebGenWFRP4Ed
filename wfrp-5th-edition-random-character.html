@@ -221,13 +221,13 @@ async function splitCharacteristicPoints(characterContext) {
 }
 
 function selectExtraTrappings(trappings, count, random = Math.random) {
-    const available = trappings.split(",").map(item => item.trim()).filter(Boolean);
+    const available = trappings.slice();
     const selected = [];
     while (selected.length < count && available.length > 0) {
         const index = Math.floor(random() * available.length);
         selected.push(available.splice(index, 1)[0]);
     }
-    return selected.join(", ");
+    return selected;
 }
 
 function distributeStatIncrease(rolls, careerStats, points, random = Math.random) {
@@ -590,14 +590,14 @@ const SpeciesAll = [
 var Sex = 0;
 var ClassN;
 const ClassAll = [
-    { name: "Academic", trappings: "Clothing, Dagger, Pouch, Sling Bag containing Writing Kit and 1d10 sheets of Parchment", trappings2nd: "" },
-    { name: "Burgher", trappings: "Cloak, Clothing, Dagger, Hat, Pouch, Sling Bag containing Lunch", trappings2nd: "" },
-    { name: "Courtier", trappings: "Fine Clothing, Dagger, Pouch containing Tweezers, Ear Pick and a Comb", trappings2nd: "" },
-    { name: "Peasant", trappings: "Cloak, Clothing, Dagger, Pouch, Sling Bag containing Rations (1 day)", trappings2nd: "" },
-    { name: "Ranger", trappings: "Cloak, Clothing, Dagger, Pouch, Backpack containing Tinderbox, Blanket, Rations (1 day)", trappings2nd: "" },
-    { name: "Riverfolk", trappings: "Cloak, Clothing, Dagger, Pouch, Sling Bag containing a Flask of Spirits", trappings2nd: "" },
-    { name: "Rogue", trappings: "Clothing, Dagger, Pouch, Sling Bag containing 2 Candles, 1d10 Matches, a Hood or Mask", trappings2nd: "" },
-    { name: "Warrior", trappings: "Clothing, Hand Weapon, Dagger, Pouch", trappings2nd: "" }
+    { name: "Academic", trappings: ["Clothing", "Dagger", "Pouch", "Sling Bag containing Writing Kit and 1d10 sheets of Parchment"], trappings2nd: [] },
+    { name: "Burgher", trappings: ["Cloak", "Clothing", "Dagger", "Hat", "Pouch", "Sling Bag containing Lunch"], trappings2nd: [] },
+    { name: "Courtier", trappings: ["Fine Clothing", "Dagger", "Pouch containing Tweezers, Ear Pick and a Comb"], trappings2nd: [] },
+    { name: "Peasant", trappings: ["Cloak", "Clothing", "Dagger", "Pouch", "Sling Bag containing Rations (1 day)"], trappings2nd: [] },
+    { name: "Ranger", trappings: ["Cloak", "Clothing", "Dagger", "Pouch", "Backpack containing Tinderbox, Blanket, Rations (1 day)"], trappings2nd: [] },
+    { name: "Riverfolk", trappings: ["Cloak", "Clothing", "Dagger", "Pouch", "Sling Bag containing a Flask of Spirits"], trappings2nd: [] },
+    { name: "Rogue", trappings: ["Clothing", "Dagger", "Pouch", "Sling Bag containing 2 Candles, 1d10 Matches, a Hood or Mask"], trappings2nd: [] },
+    { name: "Warrior", trappings: ["Clothing", "Hand Weapon", "Dagger", "Pouch"], trappings2nd: [] }
 ];
 var CareerN;
 var CareerName;
@@ -610,8 +610,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Acute Sense (Taste)","Concoct","Craftsman (Apothecary)","Read/Write"],
         skills: ["Consume Alcohol","Endurance","Haggle","Heal","Language (Classical)","Lore (Chemistry)","Lore (Medicine)","Perception","Trade (Apothecary)","Trade (Poisoner)"],
-        trappings: "Book (Blank), Leather Jerkin, Pestle and Mortar",
-        trappings2nd: "Guild Licence, Trade Tools (Apothecary)"
+        trappings: ["Book (Blank)", "Leather Jerkin", "Pestle and Mortar"],
+        trappings2nd: ["Guild Licence", "Trade Tools (Apothecary)"]
     },
     {
         name: "Engineer", classIndex: 0,
@@ -620,8 +620,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Craftsman (Engineer)","Read/Write","Tinker","Unshakeable"],
         skills: ["Art (Drawing)","Consume Alcohol","Cool","Endurance","Evaluate","Language (Classical)","Lore (Engineering)","Ranged (Engineering)","Research","Trade (Engineer)"],
-        trappings: "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Engineer)</a>, Hammer and Spikes",
-        trappings2nd: "Guild Licence, Trade Tools (Engineer)"
+        trappings: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Engineer)</a>", "Hammer and Spikes"],
+        trappings2nd: ["Guild Licence", "Trade Tools (Engineer)"]
     },
     {
         name: "Lawyer", classIndex: 0,
@@ -630,8 +630,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Blather","Etiquette (Scholars)","Read/Write","Speedreader"],
         skills: ["Bribery","Charm","Consume Alcohol","Entertain (Storytelling)","Gossip","Intuition","Language (Classical)","Lore (Law)","Lore (Theology)","Research"],
-        trappings: "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Law)</a>, Magnifying Glass",
-        trappings2nd: "Court Robes, Guild Licence, Writing Kit"
+        trappings: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Law)</a>", "Magnifying Glass"],
+        trappings2nd: ["Court Robes", "Guild Licence", "Writing Kit"]
     },
     {
         name: "Nun", classIndex: 0,
@@ -640,8 +640,8 @@ const CareerAll = [
         social: "Brass 1",
         talents: ["Bless (Any One)","Holy Visions","Panhandle","Read/Write"],
         skills: ["Art (Calligraphy)","Charm","Cool","Endurance","Heal","Language (Classical)","Lore (Theology)","Outdoor Survival","Pray","Trade (Brewer)"],
-        trappings: "Religious Symbol, Robes",
-        trappings2nd: "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Religion)</a>, Religious Relic"
+        trappings: ["Religious Symbol", "Robes"],
+        trappings2nd: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Religion)</a>", "Religious Relic"]
     },
     {
         name: "Physician", classIndex: 0,
@@ -650,8 +650,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Bookish","Craftsman (Barber)","Field Dressing","Read/Write"],
         skills: ["Charm","Consume Alcohol","Cool","Endurance","Gossip","Heal","Language (Classical)","Lore (Medicine)","Research","Trade (Barber)"],
-        trappings: "Bandages, Vitality Draught",
-        trappings2nd: "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Medicine)</a>, Guild Licence, Trade Tools (Physician)"
+        trappings: ["Bandages", "Vitality Draught"],
+        trappings2nd: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Medicine)</a>", "Guild Licence", "Trade Tools (Physician)"]
     },
     {
         name: "Priest", classIndex: 0,
@@ -660,8 +660,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Bless (Any One)","Holy Visions","Read/Write","Suave"],
         skills: ["Charm","Cool","Endurance","Entertain (Storytelling)","Heal","Intuition","Language (Classical)","Lore (Theology)","Pray","Research"],
-        trappings: "Religious Symbol, Robes",
-        trappings2nd: "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Religion)</a>, Ceremonial Robes"
+        trappings: ["Religious Symbol", "Robes"],
+        trappings2nd: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Religion)</a>", "Ceremonial Robes"]
     },
     {
         name: "Scholar", classIndex: 0,
@@ -670,8 +670,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Bookish","Etiquette (Scholars)","Read/Write","Savvy"],
         skills: ["Art (Writing)","Consume Alcohol","Cool","Entertain (Storytelling)","Evaluate","Gamble","Gossip","Language (Classical)","Lore (Any One)","Research"],
-        trappings: "Alcohol, <a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book</a>",
-        trappings2nd: "Access to a Library, Degree"
+        trappings: ["Alcohol", "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book</a>"],
+        trappings2nd: ["Access to a Library", "Degree"]
     },
     {
         name: "Wizard", classIndex: 0,
@@ -680,8 +680,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Aethyric Attunement","Petty Magic","Read/Write","Second Sight"],
         skills: ["Channelling (Any Colour)","Cool","Gossip","Language (Classical)","Language (Magick)","Lore (Any One)","Lore (Magic)","Melee (Polearm)","Perception","Research"],
-        trappings: "<a href='https://pacomiscelaneousstuff.blogspot.com/2024/10/wfrp-random-grimoire-generation.html'>Grimoire</a>, Quarterstaff",
-        trappings2nd: "Enchanted Staff, Magic Licence, Robes"
+        trappings: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2024/10/wfrp-random-grimoire-generation.html'>Grimoire</a>", "Quarterstaff"],
+        trappings2nd: ["Enchanted Staff", "Magic Licence", "Robes"]
     },
     {
         name: "Agitator", classIndex: 1,
@@ -690,8 +690,8 @@ const CareerAll = [
         social: "Brass 1",
         talents: ["Blather","Gregarious","Panhandle","Read/Write"],
         skills: ["Art (Writing)","Charm","Consume Alcohol","Entertain (Storytelling)","Gossip","Haggle","Lore (Local)","Lore (Politics)","Trade (Printing)","Stealth (Urban)"],
-        trappings: "Hammer and Nails, Pile of Leaflets, Writing Kit",
-        trappings2nd: "Leather Jack, Sturdy Crate"
+        trappings: ["Hammer and Nails", "Pile of Leaflets", "Writing Kit"],
+        trappings2nd: ["Leather Jack", "Sturdy Crate"]
     },
     {
         name: "Artisan", classIndex: 1,
@@ -700,8 +700,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Craftsman (as Trade)","Strong Back","Tenacious","Very Strong"],
         skills: ["Art (Any one)","Athletics","Consume Alcohol","Cool","Dodge","Haggle","Endurance","Evaluate","Pick Lock","Trade (Any one)"],
-        trappings: "Chalk, Leather Jerkin, 1d10 Rags",
-        trappings2nd: "Guild Licence, Trade Tools (as Trade)"
+        trappings: ["Chalk", "Leather Jerkin", "1d10 Rags"],
+        trappings2nd: ["Guild Licence", "Trade Tools (as Trade)"]
     },
     {
         name: "Beggar", classIndex: 1,
@@ -710,8 +710,8 @@ const CareerAll = [
         social: "Brass 0",
         talents: ["Beneath Notice","Panhandle","Resistant (Disease)","Stone Soup"],
         skills: ["Charm","Consume Alcohol","Dodge","Endurance","Gossip","Intuition","Outdoor Survival","Perception","Secret Signs (Vagabond)","Stealth (Rural or Urban)"],
-        trappings: "Cup, Poor Quality Blanket",
-        trappings2nd: "Bowl, Crutch"
+        trappings: ["Cup", "Poor Quality Blanket"],
+        trappings2nd: ["Bowl", "Crutch"]
     },
     {
         name: "Investigator", classIndex: 1,
@@ -720,8 +720,8 @@ const CareerAll = [
         social: "Silver 1",
         talents: ["Alley Cat","Beneath Notice","Read/Write","Sharp"],
         skills: ["Charm","Climb","Cool","Dodge","Gossip","Intuition","Melee (Brawling)","Perception","Stealth (Urban)","Track"],
-        trappings: "Lamp Oil, Lantern, Journal, Writing Kit",
-        trappings2nd: "Leather Jack, Hand Weapon, Magnifying Glass, Lockpick"
+        trappings: ["Lamp Oil", "Lantern", "Journal", "Writing Kit"],
+        trappings2nd: ["Leather Jack", "Hand Weapon", "Magnifying Glass", "Lockpick"]
     },
     {
         name: "Merchant", classIndex: 1,
@@ -730,8 +730,8 @@ const CareerAll = [
         social: "Silver 2",
         talents: ["Blather","Dealmaker","Read/Write","Suave"],
         skills: ["Animal Care","Bribery","Charm Animal","Consume Alcohol","Drive","Evaluate","Gossip","Haggle","Intuition","Navigation"],
-        trappings: "Abacus, Canvas Tarpaulin, Mule and Cart, 3d10 Shillings",
-        trappings2nd: "Barge or 2 Wagons, 20 GC, Guild Licence"
+        trappings: ["Abacus", "Canvas Tarpaulin", "Mule and Cart", "3d10 Shillings"],
+        trappings2nd: ["Barge or 2 Wagons", "20 GC", "Guild Licence"]
     },
     {
         name: "Rat Catcher", classIndex: 1,
@@ -740,8 +740,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Enclosed Fighter","Night Vision","Resistant (Disease)","Trapper"],
         skills: ["Animal Care","Animal Training (Dog)","Charm Animal","Endurance","Haggle","Melee (Basic)","Perception","Set Trap","Stealth (Underground)","Stealth (Urban)"],
-        trappings: "Hand Weapon, Sack, Small Animal Traps, <a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-dog-companion.html'>Small but Vicious Dog</a>",
-        trappings2nd: "Pole for Dead Rats, Rat Poison"
+        trappings: ["Hand Weapon", "Sack", "Small Animal Traps", "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-dog-companion.html'>Small but Vicious Dog</a>"],
+        trappings2nd: ["Pole for Dead Rats", "Rat Poison"]
     },
     {
         name: "Townsman", classIndex: 1,
@@ -750,8 +750,8 @@ const CareerAll = [
         social: "Brass 5",
         talents: ["Dealmaker","Embezzle","Read/Write","Speedreader"],
         skills: ["Charm","Consume Alcohol","Evaluate","Gamble","Gossip","Haggle","Intuition","Lore (Local)","Research","Secret Signs (Guilder)"],
-        trappings: "Lodgings",
-        trappings2nd: "Modest Shop"
+        trappings: ["Lodgings"],
+        trappings2nd: ["Modest Shop"]
     },
     {
         name: "Watchman", classIndex: 1,
@@ -760,8 +760,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Criminal","Drilled","Sprinter","Strike to Stun"],
         skills: ["Athletics","Consume Alcohol","Cool","Dodge","Endurance","Gamble","Gossip","Intimidate","Melee (Basic)","Perception"],
-        trappings: "Hand Weapon, Leather Jack, Uniform",
-        trappings2nd: "Copper Badge, Lamp Oil, Lantern and Pole"
+        trappings: ["Hand Weapon", "Leather Jack", "Uniform"],
+        trappings2nd: ["Copper Badge", "Lamp Oil", "Lantern and Pole"]
     },
     {
         name: "Adviser", classIndex: 2,
@@ -770,8 +770,8 @@ const CareerAll = [
         social: "Silver 2",
         talents: ["Beneath Notice","Etiquette (All)","Gregarious","Read/Write"],
         skills: ["Bribery","Charm","Evaluate","Gossip","Haggle","Intuition","Lore (Local)","Lore (Politics)","Research","Secret Signs (Any One)"],
-        trappings: "Writing Kit",
-        trappings2nd: "Livery"
+        trappings: ["Writing Kit"],
+        trappings2nd: ["Livery"]
     },
     {
         name: "Artist", classIndex: 2,
@@ -780,8 +780,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Artistic","Read/Write","Sharp","Strong Back"],
         skills: ["Art (Any one)","Charm","Climb","Consume Alcohol","Evaluate","Gossip","Intuition","Lore (Art)","Perception","Trade (Art Supplies)"],
-        trappings: "Brush or Chisel or Writing Kit",
-        trappings2nd: "Sling Bag containing Trade Tools (Artist)"
+        trappings: ["Brush or Chisel or Writing Kit"],
+        trappings2nd: ["Sling Bag containing Trade Tools (Artist)"]
     },
     {
         name: "Duellist", classIndex: 2,
@@ -790,8 +790,8 @@ const CareerAll = [
         social: "Silver 3",
         talents: ["Beat Blade","Distract","Feint","Step Aside"],
         skills: ["Athletics","Charm","Cool","Dodge","Gamble","Heal","Intuition","Language (Classical)","Melee (Any one)","Perception"],
-        trappings: "Melee Weapon (Any), Sling Bag containing Clothing and 1d10 Bandages",
-        trappings2nd: "Main Gauche or Sword-breaker, Pistol with 10 Shots"
+        trappings: ["Melee Weapon (Any)", "Sling Bag containing Clothing and 1d10 Bandages"],
+        trappings2nd: ["Main Gauche or Sword-breaker", "Pistol with 10 Shots"]
     },
     {
         name: "Envoy", classIndex: 2,
@@ -800,8 +800,8 @@ const CareerAll = [
         social: "Silver 2",
         talents: ["Blather","Etiquette (Nobles)","Read/Write","Suave"],
         skills: ["Art (Writing)","Athletics","Charm","Dodge","Drive","Endurance","Haggle","Lore (Heraldry)","Lore (Politics)","Ride (Horse)"],
-        trappings: "Leather Jack, Livery, Scroll Case",
-        trappings2nd: "10 Sheets of Parchment, Writing Kit"
+        trappings: ["Leather Jack", "Livery", "Scroll Case"],
+        trappings2nd: ["10 Sheets of Parchment", "Writing Kit"]
     },
     {
         name: "Noble", classIndex: 2,
@@ -810,8 +810,8 @@ const CareerAll = [
         social: "Gold 1",
         talents: ["Etiquette (Nobles)","Luck","Noble Blood","Read/Write"],
         skills: ["Consume Alcohol","Gamble","Gossip","Intimidate","Language (Classical)","Leadership","Lore (Heraldry)","Melee (Fencing)","Perform (Dancing)","Ride (Horse)"],
-        trappings: "Courtly Garb, Foil or Hand Mirror, Velvet Cloak, Jewellery worth 3d10 GC, Personal Servant",
-        trappings2nd: "Coach or <a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>, 4 Household Servants, Jewellery worth 50 GC, Main-gauche or Pistol with 10 Shots, Quality Courtly Garb"
+        trappings: ["Courtly Garb", "Foil or Hand Mirror", "Velvet Cloak", "Jewellery worth 3d10 GC", "Personal Servant"],
+        trappings2nd: ["Coach or <a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>", "4 Household Servants", "Jewellery worth 50 GC", "Main-gauche or Pistol with 10 Shots", "Quality Courtly Garb"]
     },
     {
         name: "Servant", classIndex: 2,
@@ -820,8 +820,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Beneath Notice","Etiquette (Servants)","Strong Back","Tenacious"],
         skills: ["Animal Care","Athletics","Climb","Consume Alcohol","Dodge","Endurance","Gossip","Haggle","Intuition","Stealth (Any One)"],
-        trappings: "Floor Brush",
-        trappings2nd: "Livery"
+        trappings: ["Floor Brush"],
+        trappings2nd: ["Livery"]
     },
     {
         name: "Spy", classIndex: 2,
@@ -830,8 +830,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Beneath Notice","Etiquette (Any One)","Gregarious","Read/Write"],
         skills: ["Bribery","Charm","Consume Alcohol","Cool","Gamble","Gossip","Intuition","Melee (Basic)","Perception","Stealth (Any One)"],
-        trappings: "Charcoal Stick, Sling Bag containing 2 different sets of Clothing and Hooded Cloak",
-        trappings2nd: "Disguise Kit, Informer, Telescope"
+        trappings: ["Charcoal Stick", "Sling Bag containing 2 different sets of Clothing and Hooded Cloak"],
+        trappings2nd: ["Disguise Kit", "Informer", "Telescope"]
     },
     {
         name: "Warden", classIndex: 2,
@@ -840,8 +840,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Animal Affinity","Etiquette (Servants)","Night Vision","Sharp"],
         skills: ["Animal Care","Athletics","Charm Animal","Consume Alcohol","Cool","Endurance","Evaluate","Intuition","Lore (Local)","Perception"],
-        trappings: "Keys, Lamp Oil, Lantern, Livery",
-        trappings2nd: "Bow with 10 Arrows or Hand Weapon, Leather Jack, <a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>"
+        trappings: ["Keys", "Lamp Oil", "Lantern", "Livery"],
+        trappings2nd: ["Bow with 10 Arrows or Hand Weapon", "Leather Jack", "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>"]
     },
     {
         name: "Bailiff", classIndex: 3,
@@ -850,8 +850,8 @@ const CareerAll = [
         social: "Silver 1",
         talents: ["Break and Enter","Embezzle","Numismatics","Strong Back"],
         skills: ["Athletics","Cool","Dodge","Endurance","Evaluate","Gossip","Intimidate","Melee (Basic)","Perception","Pick Lock"],
-        trappings: "Hand Weapon, Small Lock Box",
-        trappings2nd: "Leather Jack, 3 Tax Collectors"
+        trappings: ["Hand Weapon", "Small Lock Box"],
+        trappings2nd: ["Leather Jack", "3 Tax Collectors"]
     },
     {
         name: "Hedge Witch", classIndex: 3,
@@ -860,8 +860,8 @@ const CareerAll = [
         social: "Brass 1",
         talents: ["Craftsman (Herbalist)","Petty Magic","Read/Write","Second Sight"],
         skills: ["Channelling (Magick)","Charm","Cool","Intuition","Language (Magick)","Lore (Folklore)","Lore (Herbs)","Lore (Theology)","Outdoor Survival","Trade (Herbalist)"],
-        trappings: "Amulet, Hand Weapon (Sickle), Quarterstaff",
-        trappings2nd: "Healing Poultice, Trade Tools (Herbalist)"
+        trappings: ["Amulet", "Hand Weapon (Sickle)", "Quarterstaff"],
+        trappings2nd: ["Healing Poultice", "Trade Tools (Herbalist)"]
     },
     {
         name: "Herbalist", classIndex: 3,
@@ -870,8 +870,8 @@ const CareerAll = [
         social: "Brass 1",
         talents: ["Craftsman (Herbalist)","Hardy","Orientation","Striding Gait (Any one)"],
         skills: ["Athletics","Climb","Endurance","Heal","Lore (Herbs)","Outdoor Survival","Perception","Swim","Trade (Herbalist)","Trade (Poisoner)"],
-        trappings: "Boots, Cloak, Hand Weapon (Sickle), Sling Bag containing Assortment of Herbs",
-        trappings2nd: "Trade Tools (Herbalist)"
+        trappings: ["Boots", "Cloak", "Hand Weapon (Sickle)", "Sling Bag containing Assortment of Herbs"],
+        trappings2nd: ["Trade Tools (Herbalist)"]
     },
     {
         name: "Hunter", classIndex: 3,
@@ -880,8 +880,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Hardy","Rover","Striding Gait (All)","Trapper"],
         skills: ["Animal Care","Athletics","Charm Animal","Climb","Endurance","Outdoor Survival","Perception","Set Trap","Stealth (Rural)","Track"],
-        trappings: "Hand Weapon (Axe), Selection of Animal Traps, Sturdy Boots and Cloak",
-        trappings2nd: "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-dog-companion.html'>Hunting Dog</a>, Ranged Weapon (Any One), Spear"
+        trappings: ["Hand Weapon (Axe)", "Selection of Animal Traps", "Sturdy Boots and Cloak"],
+        trappings2nd: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-dog-companion.html'>Hunting Dog</a>", "Ranged Weapon (Any One)", "Spear"]
     },
     {
         name: "Miner", classIndex: 3,
@@ -890,8 +890,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Robust","Striding Gait (Rocky)","Strong Back","Tenacious"],
         skills: ["Climb","Cool","Endurance","Gossip","Lore (Local)","Melee (Basic)","Melee (Two-handed)","Outdoor Survival","Perception","Secret Signs (Vagabond)"],
-        trappings: "Charcoal Stick, Crude Map, Great Weapon (Two-handed Pick), Hand Weapon (Pick), Pan, Spade",
-        trappings2nd: "Davrich Lamp, Lamp Oil, Leather Jack, Open Helm (Miner’s Helm)"
+        trappings: ["Charcoal Stick", "Crude Map", "Great Weapon (Two-handed Pick)", "Hand Weapon (Pick)", "Pan", "Spade"],
+        trappings2nd: ["Davrich Lamp", "Lamp Oil", "Leather Jack", "Open Helm (Miner’s Helm)"]
     },
     {
         name: "Mystic", classIndex: 3,
@@ -900,8 +900,8 @@ const CareerAll = [
         social: "Brass 1",
         talents: ["Holy Visions","Luck","Second Sight","Suave"],
         skills: ["Bribery","Charm","Dodge","Entertain (Fortunetelling)","Gossip","Intuition","Lore (Astrology)","Lore (Theology)","Perception","Sleight of Hand"],
-        trappings: "Cheap Jewellery, Deck of Cards or Dice",
-        trappings2nd: "Selection of Amulets"
+        trappings: ["Cheap Jewellery", "Deck of Cards or Dice"],
+        trappings2nd: ["Selection of Amulets"]
     },
     {
         name: "Scout", classIndex: 3,
@@ -910,8 +910,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Orientation","Night Vision","Rover","Striding Gait (All)"],
         skills: ["Athletics","Climb","Endurance","Gossip","Lore (Local)","Melee (Basic)","Navigation","Outdoor Survival","Perception","Stealth (Rural)"],
-        trappings: "Hand Weapon, Leather Jack, Sturdy Boots and Cloak, Rope",
-        trappings2nd: "Bow with 10 Arrows or Crossbow with 10 Bolts or Sling with 10 Lead Bullets, Mail Shirt"
+        trappings: ["Hand Weapon", "Leather Jack", "Sturdy Boots and Cloak", "Rope"],
+        trappings2nd: ["Bow with 10 Arrows or Crossbow with 10 Bolts or Sling with 10 Lead Bullets", "Mail Shirt"]
     },
     {
         name: "Villager", classIndex: 3,
@@ -920,8 +920,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Hardy","Stone Soup","Strong Back","Tenacious"],
         skills: ["Animal Care","Athletics","Charm Animal","Consume Alcohol","Dodge","Endurance","Gossip","Lore (Local)","Melee (Brawling)","Outdoor Survival"],
-        trappings: "None",
-        trappings2nd: "Hand Weapon (Axe), Lasso or Sling with 10 Stone Bullets, Leather Jerkin, Trade Tools (as Trade)"
+        trappings: ["None"],
+        trappings2nd: ["Hand Weapon (Axe)", "Lasso or Sling with 10 Stone Bullets", "Leather Jerkin", "Trade Tools (as Trade)"]
     },
     {
         name: "Bounty Hunter", classIndex: 4,
@@ -930,8 +930,8 @@ const CareerAll = [
         social: "Silver 1",
         talents: ["Break and Enter","Shadow","Strike to Stun","Suave"],
         skills: ["Athletics","Charm","Cool","Gossip","Haggle","Intuition","Melee (Basic)","Perception","Pick Lock","Stealth (Any one)"],
-        trappings: "Hand Weapon, Leather Jerkin, Rope",
-        trappings2nd: "2 Bolas or Crossbow with 10 Bolts or Lasso, Leather Skullcap, Manacles, Net, Warrant Papers"
+        trappings: ["Hand Weapon", "Leather Jerkin", "Rope"],
+        trappings2nd: ["2 Bolas or Crossbow with 10 Bolts or Lasso", "Leather Skullcap", "Manacles", "Net", "Warrant Papers"]
     },
     {
         name: "Coachman", classIndex: 4,
@@ -940,8 +940,8 @@ const CareerAll = [
         social: "Silver 1",
         talents: ["Animal Affinity","Combat Aware","Seasoned Traveller","Tenacious"],
         skills: ["Animal Care","Charm Animal","Climb","Drive","Endurance","Gossip","Melee (Basic)","Perception","Play (Horn)","Ride (Horse)"],
-        trappings: "Coach Horn, Hat, Leather Jerkin, Warm Coat",
-        trappings2nd: "Blunderbuss with 10 Shots, Whip"
+        trappings: ["Coach Horn", "Hat", "Leather Jerkin", "Warm Coat"],
+        trappings2nd: ["Blunderbuss with 10 Shots", "Whip"]
     },
     {
         name: "Entertainer", classIndex: 4,
@@ -950,8 +950,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Attractive","Mimic","Perfect Pitch","Suave"],
         skills: ["Athletics","Charm","Consume Alcohol","Dodge","Entertain (Any one)","Gossip","Haggle","Perform (Any one)","Play (Any one)","Sleight of Hand"],
-        trappings: "Bowl, Musical Instrument",
-        trappings2nd: "Costume, Instrument, 5 Throwing Knives"
+        trappings: ["Bowl", "Musical Instrument"],
+        trappings2nd: ["Costume", "Instrument", "5 Throwing Knives"]
     },
     {
         name: "Flagellant", classIndex: 4,
@@ -960,8 +960,8 @@ const CareerAll = [
         social: "Brass 0",
         talents: ["Berserk Charge","Flagellant","Frenzy","Stone Soup"],
         skills: ["Athletics","Cool","Dodge","Endurance","Heal","Intimidate","Intuition","Lore (Sigmar)","Melee (Flail)","Outdoor Survival"],
-        trappings: "Flail, Tattered Robes",
-        trappings2nd: "Great Weapon (Military Flail), Religious Symbol"
+        trappings: ["Flail", "Tattered Robes"],
+        trappings2nd: ["Great Weapon (Military Flail)", "Religious Symbol"]
     },
     {
         name: "Messenger", classIndex: 4,
@@ -970,8 +970,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Criminal","Flee!","Fleet-footed","Sprinter"],
         skills: ["Athletics","Climb","Cool","Dodge","Endurance","Haggle","Melee (Basic)","Navigation","Perception","Secret Signs (Ranger or Thief)"],
-        trappings: "Scroll Case",
-        trappings2nd: "Hand Weapon, Leather Jack, <a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>"
+        trappings: ["Scroll Case"],
+        trappings2nd: ["Hand Weapon", "Leather Jack", "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>"]
     },
     {
         name: "Pedlar", classIndex: 4,
@@ -980,8 +980,8 @@ const CareerAll = [
         social: "Brass 1",
         talents: ["Flee!","Gregarious","Stone Soup","Striding Gait (Any One)"],
         skills: ["Athletics","Charm","Endurance","Entertain (Storytelling)","Gossip","Haggle","Navigation","Outdoor Survival","Secret Signs (Vagabond)","Stealth (Rural)"],
-        trappings: "Basket, Blanket, Goods worth 2d10 Pennies, Small Tent",
-        trappings2nd: "Backpack or Handcart, Bedroll, Goods worth 8d20 Pennies, Pots and Pans, Trade Tools (Tinker)"
+        trappings: ["Basket", "Blanket", "Goods worth 2d10 Pennies", "Small Tent"],
+        trappings2nd: ["Backpack or Handcart", "Bedroll", "Goods worth 8d20 Pennies", "Pots and Pans", "Trade Tools (Tinker)"]
     },
     {
         name: "Roadwarden", classIndex: 4,
@@ -990,8 +990,8 @@ const CareerAll = [
         social: "Brass 5",
         talents: ["Coolheaded","Embezzle","Marksman","Numismatics"],
         skills: ["Consume Alcohol","Cool","Evaluate","Gamble","Gossip","Intimidate","Intuition","Melee (Basic)","Perception","Ranged (Crossbow)"],
-        trappings: "Crossbow with 10 Bolts, Hand Weapon, Leather Jack",
-        trappings2nd: "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Light Warhorse</a>, Mail Shirt, Pistol with 10 Shots, Rope"
+        trappings: ["Crossbow with 10 Bolts", "Hand Weapon", "Leather Jack"],
+        trappings2nd: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Light Warhorse</a>", "Mail Shirt", "Pistol with 10 Shots", "Rope"]
     },
     {
         name: "Witch Hunter", classIndex: 4,
@@ -1000,8 +1000,8 @@ const CareerAll = [
         social: "Silver 1",
         talents: ["Coolheaded","Menacing","Read/Write","Strike to Stun"],
         skills: ["Athletics","Cool","Dodge","Gossip","Heal","Intimidate","Intuition","Lore (Witches)","Melee (Brawling)","Perception"],
-        trappings: "Hand Weapon, Instruments of Torture",
-        trappings2nd: "Crossbow with 10 Bolts or Pistol with 10 Shots, Hat, Leather Jack, <a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>, Rope, Sword"
+        trappings: ["Hand Weapon", "Instruments of Torture"],
+        trappings2nd: ["Crossbow with 10 Bolts or Pistol with 10 Shots", "Hat", "Leather Jack", "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>", "Rope", "Sword"]
     },
     {
         name: "Boatman", classIndex: 5,
@@ -1010,8 +1010,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Fisherman","Strong Back","Strong Swimmer","Waterman"],
         skills: ["Athletics","Charm","Consume Alcohol","Dodge","Endurance","Gossip","Melee (Brawling)","Row","Sail","Swim"],
-        trappings: "Hand Weapon (Boat Hook), Leather Jack, Pole",
-        trappings2nd: "Rope, Rowboat"
+        trappings: ["Hand Weapon (Boat Hook)", "Leather Jack", "Pole"],
+        trappings2nd: ["Rope", "Rowboat"]
     },
     {
         name: "Pilot", classIndex: 5,
@@ -1020,8 +1020,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Fisherman","Orientation","River Guide","Waterman"],
         skills: ["Consume Alcohol","Gossip","Intuition","Lore (Local)","Lore (Riverways)","Navigation","Outdoor Survival","Perception","Row","Swim"],
-        trappings: "Hand Weapon (Boat Hook)",
-        trappings2nd: "Leather Jerkin, Rope, Rowboat"
+        trappings: ["Hand Weapon (Boat Hook)"],
+        trappings2nd: ["Leather Jerkin", "Rope", "Rowboat"]
     },
     {
         name: "Riverwarden", classIndex: 5,
@@ -1030,8 +1030,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Strong Back","Strong Swimmer","Very Strong","Waterman"],
         skills: ["Athletics","Consume Alcohol","Cool","Dodge","Endurance","Melee (Basic)","Perception","Row","Sail","Swim"],
-        trappings: "Hand Weapon, Leather Jack, Uniform",
-        trappings2nd: "Lantern and Oil, Pistol with 10 Shots, Shield"
+        trappings: ["Hand Weapon", "Leather Jack", "Uniform"],
+        trappings2nd: ["Lantern and Oil", "Pistol with 10 Shots", "Shield"]
     },
     {
         name: "Riverwoman", classIndex: 5,
@@ -1040,8 +1040,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Fisherman","Gregarious","Striding Gait (Wetland)","Strong Swimmer"],
         skills: ["Athletics","Consume Alcohol","Dodge","Endurance","Gossip","Lore (Local)","Outdoor Survival","Row","Stealth (Rural)","Swim"],
-        trappings: "Bucket, Fishing Rod and Bait, Leather Leggings",
-        trappings2nd: "Eel Trap, Leather Jerkin, Net, Spear"
+        trappings: ["Bucket", "Fishing Rod and Bait", "Leather Leggings"],
+        trappings2nd: ["Eel Trap", "Leather Jerkin", "Net", "Spear"]
     },
     {
         name: "Sailor", classIndex: 5,
@@ -1050,8 +1050,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Sea Legs","Striding Gait (Coastal)","Strong Back","Strong Swimmer"],
         skills: ["Athletics","Climb","Consume Alcohol","Cool","Endurance","Gamble","Melee (Brawling)","Row","Sail","Swim"],
-        trappings: "Brush, Bucket, Mop",
-        trappings2nd: "Hand Weapon (Boat Hook), Leather Jerkin"
+        trappings: ["Brush", "Bucket", "Mop"],
+        trappings2nd: ["Hand Weapon (Boat Hook)", "Leather Jerkin"]
     },
     {
         name: "Smuggler", classIndex: 5,
@@ -1060,8 +1060,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Criminal","Fisherman","Striding Gait (Wetland)","Strong Back"],
         skills: ["Athletics","Consume Alcohol","Cool","Endurance","Lore (Local)","Perception","Row","Sail","Stealth (Rural or Urban)","Swim"],
-        trappings: "Large Sack, Mask or Scarves, Storm Lantern and Oil, Tinderbox",
-        trappings2nd: "2 Barrels, Hand Weapon, Rowboat"
+        trappings: ["Large Sack", "Mask or Scarves", "Storm Lantern and Oil", "Tinderbox"],
+        trappings2nd: ["2 Barrels", "Hand Weapon", "Rowboat"]
     },
     {
         name: "Stevedore", classIndex: 5,
@@ -1070,8 +1070,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Dirty Fighting","Strong Back","Sturdy","Tenacious"],
         skills: ["Athletics","Climb","Consume Alcohol","Dodge","Endurance","Gossip","Intimidate","Melee (Basic)","Melee (Brawling)","Swim"],
-        trappings: "Hand Weapon (Boat Hook), Leather Gloves",
-        trappings2nd: "Guild Licence, Leather Jerkin, Pipe and Tobacco, Porter Cap"
+        trappings: ["Hand Weapon (Boat Hook)", "Leather Gloves"],
+        trappings2nd: ["Guild Licence", "Leather Jerkin", "Pipe and Tobacco", "Porter Cap"]
     },
     {
         name: "Wrecker", classIndex: 5,
@@ -1080,8 +1080,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Break and Enter","Criminal","Flee!","Rover"],
         skills: ["Climb","Consume Alcohol","Dodge","Endurance","Melee (Basic)","Outdoor Survival","Pick Lock","Row","Stealth (Rural)","Swim"],
-        trappings: "Crowbar, Large Sack, Leather Gloves",
-        trappings2nd: "Hand Weapon (Boat Hook), Leather Jack, Storm Lantern and Oil"
+        trappings: ["Crowbar", "Large Sack", "Leather Gloves"],
+        trappings2nd: ["Hand Weapon (Boat Hook)", "Leather Jack", "Storm Lantern and Oil"]
     },
     {
         name: "Charlatan", classIndex: 6,
@@ -1090,8 +1090,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Cardsharp","Criminal","Dicer","Fast Hands"],
         skills: ["Charm","Consume Alcohol","Cool","Entertain (Acting)","Entertain (Storytelling)","Gamble","Gossip","Haggle","Intuition","Sleight of Hand"],
-        trappings: "Deck of Cards, Dice, 2 Sets of Clothing",
-        trappings2nd: "Forged Document, Colourful Mixtures, Trinkets and Charms, 2 Sets of Quality Clothing"
+        trappings: ["Deck of Cards", "Dice", "2 Sets of Clothing"],
+        trappings2nd: ["Forged Document", "Colourful Mixtures", "Trinkets and Charms", "2 Sets of Quality Clothing"]
     },
     {
         name: "Fence", classIndex: 6,
@@ -1100,8 +1100,8 @@ const CareerAll = [
         social: "Brass 5",
         talents: ["Cardsharp","Criminal","Gregarious","Numismatics"],
         skills: ["Bribery","Charm","Consume Alcohol","Evaluate","Gamble","Gossip","Haggle","Lore (Local)","Melee (Basic)","Stealth (Urban)"],
-        trappings: "Hand Weapon, Stolen Goods worth 1d10 Shillings",
-        trappings2nd: "Eyeglass, Trade Tools (Engraver), Writing Kit"
+        trappings: ["Hand Weapon", "Stolen Goods worth 1d10 Shillings"],
+        trappings2nd: ["Eyeglass", "Trade Tools (Engraver)", "Writing Kit"]
     },
     {
         name: "Grave Robber", classIndex: 6,
@@ -1110,8 +1110,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Alley Cat","Criminal","Flee!","Strong Back"],
         skills: ["Athletics","Climb","Consume Alcohol","Cool","Dodge","Endurance","Gossip","Melee (Basic)","Perception","Stealth (Any one)"],
-        trappings: "Crowbar, Hooded Cloak, Sack, Shovel",
-        trappings2nd: "Backpack, Handcart, Hand Weapon, Storm Lantern and Oil, Tarpaulin, Trade Tools (Thief)"
+        trappings: ["Crowbar", "Hooded Cloak", "Sack", "Shovel"],
+        trappings2nd: ["Backpack", "Handcart", "Hand Weapon", "Storm Lantern and Oil", "Tarpaulin", "Trade Tools (Thief)"]
     },
     {
         name: "Knave", classIndex: 6,
@@ -1120,8 +1120,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Attractive","Blather","Criminal","Gregarious"],
         skills: ["Bribery","Charm","Consume Alcohol","Entertain (Any one)","Gamble","Gossip","Haggle","Intuition","Lore (Local)","Stealth (Urban)"],
-        trappings: "Flask of Spirits",
-        trappings2nd: "Dose of Weirdroot, Quality Clothing"
+        trappings: ["Flask of Spirits"],
+        trappings2nd: ["Dose of Weirdroot", "Quality Clothing"]
     },
     {
         name: "Outlaw", classIndex: 6,
@@ -1130,8 +1130,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Criminal","Menacing","Rover","Very Resilient"],
         skills: ["Athletics","Cool","Dodge","Endurance","Gamble","Intimidate","Melee (Basic)","Outdoor Survival","Perception","Stealth (Rural)"],
-        trappings: "Bedroll, Hand Weapon, Leather Jerkin, Tinderbox",
-        trappings2nd: "Bow with 10 Arrows or Crossbow with 10 Bolts or Shield, Tent"
+        trappings: ["Bedroll", "Hand Weapon", "Leather Jerkin", "Tinderbox"],
+        trappings2nd: ["Bow with 10 Arrows or Crossbow with 10 Bolts or Shield", "Tent"]
     },
     {
         name: "Racketeer", classIndex: 6,
@@ -1140,8 +1140,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Break and Enter","Criminal","Dirty Fighting","Menacing"],
         skills: ["Consume Alcohol","Cool","Dodge","Endurance","Gamble","Intimidate","Lore (Local)","Melee (Basic)","Melee (Brawling)","Stealth (Urban)"],
-        trappings: "Hand Weapon, Knuckledusters, Leather Jack",
-        trappings2nd: "Hat, Mail Shirt"
+        trappings: ["Hand Weapon", "Knuckledusters", "Leather Jack"],
+        trappings2nd: ["Hat", "Mail Shirt"]
     },
     {
         name: "Thief", classIndex: 6,
@@ -1150,8 +1150,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Alley Cat","Criminal","Fast Hands","Flee!"],
         skills: ["Athletics","Climb","Cool","Dodge","Intimidate","Melee (Basic)","Perception","Pick Lock","Sleight of Hand","Stealth (Urban)"],
-        trappings: "Crowbar, Leather Jerkin, Sack",
-        trappings2nd: "Fence Contact, Rope, Trade Tools (Thief)"
+        trappings: ["Crowbar", "Leather Jerkin", "Sack"],
+        trappings2nd: ["Fence Contact", "Rope", "Trade Tools (Thief)"]
     },
     {
         name: "Witch", classIndex: 6,
@@ -1160,8 +1160,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Instinctive Diction","Petty Magic","Read/Write","Second Sight"],
         skills: ["Channelling (Magick)","Charm","Cool","Gossip","Heal","Language (Magick)","Perception","Research","Stealth (Rural or Urban)","Trade (Herbalist)"],
-        trappings: "Notes Stuffed in Locked Drawer, Writing Kit",
-        trappings2nd: "<a href='https://pacomiscelaneousstuff.blogspot.com/2024/10/wfrp-random-grimoire-generation.html'>Grimoire</a>, Hand Weapon or Quarterstaff"
+        trappings: ["Notes Stuffed in Locked Drawer", "Writing Kit"],
+        trappings2nd: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2024/10/wfrp-random-grimoire-generation.html'>Grimoire</a>", "Hand Weapon or Quarterstaff"]
     },
     {
         name: "Cavalryman", classIndex: 7,
@@ -1170,8 +1170,8 @@ const CareerAll = [
         social: "Silver 3",
         talents: ["Combat Aware","Dual Wielder","Lightning Reflexes","Roughrider"],
         skills: ["Animal Care","Charm Animal","Consume Alcohol","Cool","Language (Battle)","Melee (Cavalry)","Outdoor Survival","Perception","Ranged (Blackpowder or Bow)","Ride (Horse)"],
-        trappings: "Bow with 10 Arrows or Pistol with 10 Shots, Leather Jack, <a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Light Warhorse</a>",
-        trappings2nd: "Breastplate, Open Helm"
+        trappings: ["Bow with 10 Arrows or Pistol with 10 Shots", "Leather Jack", "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Light Warhorse</a>"],
+        trappings2nd: ["Breastplate", "Open Helm"]
     },
     {
         name: "Guard", classIndex: 7,
@@ -1180,8 +1180,8 @@ const CareerAll = [
         social: "Brass 5",
         talents: ["Dicer","Etiquette (Servants)","Robust","Strike to Stun"],
         skills: ["Consume Alcohol","Cool","Entertain (Storytelling)","Gamble","Gossip","Intimidate","Intuition","Melee (Basic)","Melee (Brawling)","Perception"],
-        trappings: "Buckler, Leather Jerkin, Storm Lantern with Oil",
-        trappings2nd: "Bow with 10 Arrows, Sleeved Mail Shirt, Shield, Spear"
+        trappings: ["Buckler", "Leather Jerkin", "Storm Lantern with Oil"],
+        trappings2nd: ["Bow with 10 Arrows", "Sleeved Mail Shirt", "Shield", "Spear"]
     },
     {
         name: "Knight", classIndex: 7,
@@ -1190,8 +1190,8 @@ const CareerAll = [
         social: "Silver 3",
         talents: ["Etiquette (Nobles, or Soldiers)","Noble Blood","Strike Mighty Blow","Warrior Born"],
         skills: ["Animal Care","Athletics","Charm Animal","Cool","Heal","Lore (Heraldry)","Melee (Basic)","Melee (Cavalry)","Ride (Horse)","Trade (Farrier)"],
-        trappings: "Leather Jack, Mail Shirt, <a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>, Shield, Trade Tools (Farrier)",
-        trappings2nd: "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Destrier</a>, Melee Weapon (Any), Lance, Plate Armour, Sword"
+        trappings: ["Leather Jack", "Mail Shirt", "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>", "Shield", "Trade Tools (Farrier)"],
+        trappings2nd: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Destrier</a>", "Melee Weapon (Any)", "Lance", "Plate Armour", "Sword"]
     },
     {
         name: "Pit Fighter", classIndex: 7,
@@ -1200,8 +1200,8 @@ const CareerAll = [
         social: "Brass 4",
         talents: ["Dirty Fighting","Enclosed Fighter","In-fighter","Iron Jaw"],
         skills: ["Athletics","Consume Alcohol","Cool","Dodge","Endurance","Entertain (Taunt)","Gamble","Intimidate","Melee (Any One)","Melee (Brawling)"],
-        trappings: "Bandages, Knuckledusters, Leather Jack",
-        trappings2nd: "Flail or Great Weapon, Net or Whip, Shield"
+        trappings: ["Bandages", "Knuckledusters", "Leather Jack"],
+        trappings2nd: ["Flail or Great Weapon", "Net or Whip", "Shield"]
     },
     {
         name: "Protagonist", classIndex: 7,
@@ -1210,8 +1210,8 @@ const CareerAll = [
         social: "Brass 3",
         talents: ["Criminal","Dirty Fighting","In-fighter","Menacing"],
         skills: ["Athletics","Consume Alcohol","Cool","Dodge","Endurance","Entertain (Taunt)","Gossip","Intimidate","Melee (Basic)","Melee (Brawling)"],
-        trappings: "Hood or Mask, Knuckledusters, Leather Jack",
-        trappings2nd: "Mail Shirt, <a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>, Shield"
+        trappings: ["Hood or Mask", "Knuckledusters", "Leather Jack"],
+        trappings2nd: ["Mail Shirt", "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/03/wfrp-4th-edition-random-horse-companion.html'>Riding Horse</a>", "Shield"]
     },
     {
         name: "Soldier", classIndex: 7,
@@ -1220,8 +1220,8 @@ const CareerAll = [
         social: "Brass 5",
         talents: ["Drilled","Etiquette (Soldiers)","Strong Back","Warrior Born"],
         skills: ["Athletics","Climb","Cool","Dodge","Endurance","Gamble","Language (Battle)","Melee (Any One)","Melee (Basic)","Ranged (Any One)"],
-        trappings: "Leather Jack, Uniform, Weapon (Crossbow, Handgun, Halberd, Spear, or Sword)",
-        trappings2nd: "Breastplate, Helmet, Weapon (Any)"
+        trappings: ["Leather Jack", "Uniform", "Weapon (Crossbow, Handgun, Halberd, Spear, or Sword)"],
+        trappings2nd: ["Breastplate", "Helmet", "Weapon (Any)"]
     },
     {
         name: "Slayer", classIndex: 7,
@@ -1230,8 +1230,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Dual Wielder","Fearless (Everything)","Frenzy","Slayer"],
         skills: ["Athletics","Consume Alcohol","Cool","Dodge","Endurance","Heal","Language (Battle)","Lore (Trolls)","Melee (Basic)","Play (Horn)"],
-        trappings: "Flask of Spirits, Hand Weapon (Dwarf Axe), Tattoos",
-        trappings2nd: "Great Weapon (Dwarf Greataxe)"
+        trappings: ["Flask of Spirits", "Hand Weapon (Dwarf Axe)", "Tattoos"],
+        trappings2nd: ["Great Weapon (Dwarf Greataxe)"]
     },
     {
         name: "Warrior Priest", classIndex: 7,
@@ -1240,8 +1240,8 @@ const CareerAll = [
         social: "Brass 2",
         talents: ["Bless (Any One)","Etiquette (Cultists)","Holy Visions","Read/Write"],
         skills: ["Athletics","Cool","Dodge","Endurance","Heal","Language (Classical)","Leadership","Lore (Theology)","Melee (Any One)","Pray"],
-        trappings: "<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Religion)</a>, Melee Weapon (Any), Leather Jerkin, Religious Symbol, Robes",
-        trappings2nd: "Breastplate, Weapon (Any)"
+        trappings: ["<a href='https://pacomiscelaneousstuff.blogspot.com/2020/02/wfrp4-random-book-generator.html'>Book (Religion)</a>", "Melee Weapon (Any)", "Leather Jerkin", "Religious Symbol", "Robes"],
+        trappings2nd: ["Breastplate", "Weapon (Any)"]
     }
 ];
 var CareerSpecies = [];
@@ -2539,11 +2539,11 @@ if (TalentNames.includes("Doomed")) {
 };
 
 console.log(SkillNames);
-var ExtraTrapping = "";
+var ExtraTrapping = [];
 if (extraTrappings > 0) {
     ExtraTrapping = selectExtraTrappings(career.trappings2nd, extraTrappings);
 }
-var Trapping = rollTrappings([characterClass.trappings, career.trappings, ExtraTrapping].filter(Boolean).join(", "));
+var Trapping = rollTrappings([...characterClass.trappings, ...career.trappings, ...ExtraTrapping].join(", "));
 var Money = rollMoney(career.social);
 /* Generate the final strings */
 CareerTxt ="(" + characterClass.name + ") " + CareerName + ", Social Level "+ career.social ;
