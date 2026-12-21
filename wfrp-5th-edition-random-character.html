@@ -132,24 +132,27 @@ function randPick(myArray) {
     var i = Math.floor(Math.random() * l);
     return myArray[i];
 }
-function createPDF () {
-	var sTable = document.  getElementById ('characterPrint').innerHTML;
-	var style = "<style>";
-	style = style + "table {width: 100%;font: 17px Calibri;}";
-	style = style + "table, th, td {border: solid 1px #DDD; border-collapse: collapse;";
-	style = style + "padding: 2px 3px;text-align: center;}";
-	style = style + "</style>";
-	// CREATE A WINDOW OBJECT.
-	var win = window.  open ('', '', 'height=700,width=700');
-	win.document.write('<html><head>');
-	win.document.write('<title>Profile</title>');  // <title> FOR PDF HEADER.
-	win.document.write(style);  // ADD STYLE INSIDE THE HEAD TAG.
-	win.document.write('</head>');
-	win.document.write('<body>');
-	win.document.write(sTable);  // THE TABLE CONTENTS INSIDE THE BODY TAG.
-	win.document.write('</body></html>');
-	win.document.close ();  // CLOSE THE CURRENT WINDOW.
-	win.  print ();  // PRINT THE CONTENTS.
+function createPDF() {
+    const content = document.getElementById('characterPrint').innerHTML;
+    const win = window.open('', '', 'height=700,width=700');
+    if (!win) {
+        alert('Please allow pop-ups to print or save the character as a PDF.');
+        return;
+    }
+    const style = '<style>' +
+        'body { font: 12pt Calibri, Arial, sans-serif; color: #000; }' +
+        'table { width: 100%; border-collapse: collapse; }' +
+        'th, td { border: 1px solid #999; padding: 3px; text-align: center; }' +
+        'h3 { margin: 0.8em 0 0.3em; break-after: avoid; }' +
+        'p { margin: 0.3em 0 0.7em; }' +
+        'tr { break-inside: avoid; }' +
+        '@page { margin: 15mm; }' +
+        '</style>';
+    win.document.write('<html><head><title>Character profile</title>' + style +
+        '</head><body>' + content + '</body></html>');
+    win.document.close();
+    win.focus();
+    win.print();
 }
 async function showCustomDialog(message, buttonLabels = ['Yes', 'No']) {
   return new Promise((resolve) => {
@@ -2720,7 +2723,7 @@ return 1;
 <h3>Improvements and advances</h3>
 <p id="ImprovementsB"></p>
 </div>
-<input type="button" value="Create PDF" 
+<input type="button" value="Print / Save as PDF"
   id="btPrint" onclick ="createPDF()" />
 <div id="customDialog" class="custom-dialog">
   <div class="custom-dialog-content">
