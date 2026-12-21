@@ -2048,6 +2048,7 @@ function addSkillsFromTalents(TalentArray, SkillNames, SkillValues, SkillCareer)
     }
     return [SkillNames, SkillValues, SkillCareer]
 }
+// TODO: This implementation can mishandle three or more entries with the same name.
 function dedupeNameValue(NameArray, ValueArray, CareerArray = []) {
     var i, j;
     var toremove = [];
