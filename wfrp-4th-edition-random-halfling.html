@@ -1557,22 +1557,16 @@ async function parseOrParenthesis(NameArray) {
      return NameArray;
 }
 function rollTrappings(TrapString) {
-   if (TrapString.indexOf("d10") > -1) {
-        var r1d10st = roll1d10() +" ";
-        var r2d10st = roll2d10() +" ";
-        var r3d10st = rollXd10(3) +" ";
-        var r4d10st = rollXd10(4) +" ";
-        var r5d10st = rollXd10(5) +" ";
-        TrapString = TrapString.replace(/1d10 /g, r1d10st);
-        TrapString = TrapString.replace(/2d10 /g, r2d10st);
-        TrapString = TrapString.replace(/3d10 /g, r3d10st);
-        /* No trapping with more than 4d10 stuff added a couple more to be sure*/
-        TrapString = TrapString.replace(/4d10 /g, r4d10st);
-        TrapString = TrapString.replace(/5d10 /g, r5d10st);
-        /* Some places uses d10 instead of 1d10*/
-        TrapString = TrapString.replace(/d10 /g, r1d10st );
-   }
-   return TrapString;
+    return TrapString.replace(/\b(\d*)d(\d+)\b/gi, (expression, countText, sidesText) => {
+        const count = countText === "" ? 1 : Number(countText);
+        const sides = Number(sidesText);
+        if (count < 1 || sides < 1) return expression;
+        let total = 0;
+        for (let die = 0; die < count; die++) {
+            total += Math.floor(Math.random() * sides) + 1;
+        }
+        return String(total);
+    });
 }
 function rollMoney (SocialString) {
     console.log("Generating money: "+SocialString);
