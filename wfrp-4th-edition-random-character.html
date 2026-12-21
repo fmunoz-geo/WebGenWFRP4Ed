@@ -65,6 +65,32 @@ th.career-stat {
   background-color: #444;
   color: white;
 }
+.generation-controls {
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+.generation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.generation-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.generation-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.generation-options input[type="number"] {
+  width: 7em;
+}
 @media (max-width: 600px) {
   .custom-dialog-content {
     box-sizing: border-box;
@@ -2349,26 +2375,26 @@ return 1;
 <body>
 <h1>Generate character</h1>
 <h2>WFRP 4th Edition Random character</h2>
-<button type="button" onclick="generateChar(-1)">Generate Now!</button><br>
+<fieldset class="generation-controls">
+<legend>Generation options</legend>
+<div class="generation-buttons">
+<button type="button" onclick="generateChar(-1)">Generate Now!</button>
 <button type="button" onclick="generateChar(1)">Generate Human!</button>
 <button type="button" onclick="generateChar(2)">Generate Dwarf!</button>
 <button type="button" onclick="generateChar(3)">Generate Halfling!</button>
-<button type="button" onclick="generateChar(4)">Generate Hight Elf!</button>
+<button type="button" onclick="generateChar(4)">Generate High Elf!</button>
 <button type="button" onclick="generateChar(5)">Generate Wood Elf!</button>
 <button type="button" onclick="generateChar(6)">Generate Gnome!</button>
-<br>
-<table><tr><td>
-Ask Reroll Stats: </td><td><input type="checkbox" id="reRollCheck">
-</td></tr><tr><td>
-Ask Reroll Career: </td><td><input type="checkbox" id="careerCheck">
-</td></tr><tr><td>
-Ask Simple Choices:</td><td><input type="checkbox" id="choiceCheck">
-</td></tr><tr><td>
-Randomly Expend XP:</td><td><input type="checkbox" id="randomExpendXP">
-</td></tr><tr><td>
-Extra XP </td><td> <input type="number" id="extraXPInput" min="0" placeholder="Extra XP">
-</td></tr>
-</table>
+</div>
+<div class="generation-options">
+<label><input type="checkbox" id="reRollCheck"> Ask Reroll Stats</label>
+<label><input type="checkbox" id="careerCheck"> Ask Reroll Career</label>
+<label><input type="checkbox" id="choiceCheck"> Ask Simple Choices</label>
+<label><input type="checkbox" id="randomExpendXP"> Randomly Expend XP</label>
+<label>Extra XP <input type="number" id="extraXPInput" min="0" placeholder="Extra XP"></label>
+</div>
+</fieldset>
+
 <div id="characterPrint">
 <table><tr><td>
 <h3><span title='Your name you can change it later'>Name</span></h3>
