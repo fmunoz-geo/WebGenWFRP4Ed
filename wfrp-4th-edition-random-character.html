@@ -65,8 +65,51 @@ th.career-stat {
   background-color: #444;
   color: white;
 }
+.generation-controls {
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+.generation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.generation-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.generation-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.generation-options input[type="number"] {
+  width: 7em;
+}
+@media (max-width: 600px) {
+  .custom-dialog-content {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-height: 85vh;
+  }
+
+  .custom-dialog-buttons {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  #statsB {
+    overflow-x: auto;
+  }
+}
 </style>
-<head><title>WFRP 4th Edition Random character</title>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WFRP 4th Edition Random character</title>
 <script>
 //<![CDATA[
 function roll1d10(){
@@ -89,27 +132,31 @@ function randPick(myArray) {
     var i = Math.floor(Math.random() * l);
     return myArray[i];
 }
-function createPDF () {
-	var sTable = document.  getElementById ('characterPrint').innerHTML;
-	var style = "<style>";
-	style = style + "table {width: 100%;font: 17px Calibri;}";
-	style = style + "table, th, td {border: solid 1px #DDD; border-collapse: collapse;";
-	style = style + "padding: 2px 3px;text-align: center;}";
-	style = style + "</style>";
-	// CREATE A WINDOW OBJECT.
-	var win = window.  open ('', '', 'height=700,width=700');
-	win.document.write('<html><head>');
-	win.document.write('<title>Profile</title>');  // <title> FOR PDF HEADER.
-	win.document.write(style);  // ADD STYLE INSIDE THE HEAD TAG.
-	win.document.write('</head>');
-	win.document.write('<body>');
-	win.document.write(sTable);  // THE TABLE CONTENTS INSIDE THE BODY TAG.
-	win.document.write('</body></html>');
-	win.document.  close ();  // CLOSE THE CURRENT WINDOW.
-	win.  print ();  // PRINT THE CONTENTS.
+function createPDF() {
+    const content = document.getElementById('characterPrint').innerHTML;
+    const win = window.open('', '', 'height=700,width=700');
+    if (!win) {
+        alert('Please allow pop-ups to print or save the character as a PDF.');
+        return;
+    }
+    const style = '<style>' +
+        'body { font: 12pt Calibri, Arial, sans-serif; color: #000; }' +
+        'table { width: 100%; border-collapse: collapse; }' +
+        'th, td { border: 1px solid #999; padding: 3px; text-align: center; }' +
+        'h3 { margin: 0.8em 0 0.3em; break-after: avoid; }' +
+        'p { margin: 0.3em 0 0.7em; }' +
+        'tr { break-inside: avoid; }' +
+        '@page { margin: 15mm; }' +
+        '</style>';
+    win.document.write('<html><head><title>Character profile</title>' + style +
+        '</head><body>' + content + '</body></html>');
+    win.document.close();
+    win.focus();
+    win.print();
 }
 async function showCustomDialog(message, buttonLabels = ['Yes', 'No']) {
   return new Promise((resolve) => {
+    const previousFocus = document.activeElement;
     const customDialog = document.getElementById('customDialog');
     const customDialogText = document.getElementById('customDialogText');
     const customDialogButtons = document.getElementById('customDialogButtons');
@@ -123,15 +170,18 @@ async function showCustomDialog(message, buttonLabels = ['Yes', 'No']) {
       button.textContent = label;
       button.onclick = () => {
         customDialog.style.display = 'none';
+        if (previousFocus) previousFocus.focus();
         resolve(index);
       };
       customDialogButtons.appendChild(button);
     });
     customDialog.style.display = 'block';
+    if (customDialogButtons.firstElementChild) customDialogButtons.firstElementChild.focus();
   });
 }
 async function showSelectionDialog(options, title) {
   return new Promise((resolve) => {
+    const previousFocus = document.activeElement;
     const dialog = document.getElementById('selectionDialog');
     const form = document.getElementById('selectionForm');
     const submitButton = document.getElementById('selectionDialogSubmit');
@@ -166,10 +216,16 @@ async function showSelectionDialog(options, title) {
     submitButton.onclick = () => {
       dialog.style.display = 'none';
       const selectedIndex = parseInt(form.elements['selection'].value, 10);
+      if (previousFocus) previousFocus.focus();
       resolve(selectedIndex);
     };
 
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      submitButton.click();
+    };
     dialog.style.display = 'block';
+    if (form.elements.length > 0) form.elements[0].focus();
   });
 }
 // ["WS","BS","S","T","I","Ag","Dex","Int","WP","Fel","M","W"];
@@ -1935,22 +1991,16 @@ async function parseOrParenthesis(NameArray) {
      return NameArray;
 }
 function rollTrappings(TrapString) {
-   if (TrapString.indexOf("d10") > -1) {
-        var r1d10st = roll1d10() +" ";
-        var r2d10st = roll2d10() +" ";
-        var r3d10st = rollXd10(3) +" ";
-        var r4d10st = rollXd10(4) +" ";
-        var r5d10st = rollXd10(5) +" ";
-        TrapString = TrapString.replace(/1d10 /g, r1d10st);
-        TrapString = TrapString.replace(/2d10 /g, r2d10st);
-        TrapString = TrapString.replace(/3d10 /g, r3d10st);
-        /* No trapping with more than 4d10 stuff added a couple more to be sure*/
-        TrapString = TrapString.replace(/4d10 /g, r4d10st);
-        TrapString = TrapString.replace(/5d10 /g, r5d10st);
-        /* Some places uses d10 instead of 1d10*/
-        TrapString = TrapString.replace(/d10 /g, r1d10st );
-   }
-   return TrapString;
+    return TrapString.replace(/\b(\d*)d(\d+)\b/gi, (expression, countText, sidesText) => {
+        const count = countText === "" ? 1 : Number(countText);
+        const sides = Number(sidesText);
+        if (count < 1 || sides < 1) return expression;
+        let total = 0;
+        for (let die = 0; die < count; die++) {
+            total += Math.floor(Math.random() * sides) + 1;
+        }
+        return String(total);
+    });
 }
 function rollMoney (SocialString) {
     console.log("Generating money: "+SocialString);
@@ -2337,26 +2387,26 @@ return 1;
 <body>
 <h1>Generate character</h1>
 <h2>WFRP 4th Edition Random character</h2>
-<button type="button" onclick="generateChar(-1)">Generate Now!</button><br>
+<fieldset class="generation-controls">
+<legend>Generation options</legend>
+<div class="generation-buttons">
+<button type="button" onclick="generateChar(-1)">Generate Now!</button>
 <button type="button" onclick="generateChar(1)">Generate Human!</button>
 <button type="button" onclick="generateChar(2)">Generate Dwarf!</button>
 <button type="button" onclick="generateChar(3)">Generate Halfling!</button>
-<button type="button" onclick="generateChar(4)">Generate Hight Elf!</button>
+<button type="button" onclick="generateChar(4)">Generate High Elf!</button>
 <button type="button" onclick="generateChar(5)">Generate Wood Elf!</button>
 <button type="button" onclick="generateChar(6)">Generate Gnome!</button>
-<br>
-<table><tr><td>
-Ask Reroll Stats: </td><td><input type="checkbox" id="reRollCheck">
-</td></tr><tr><td>
-Ask Reroll Career: </td><td><input type="checkbox" id="careerCheck">
-</td></tr><tr><td>
-Ask Simple Choices:</td><td><input type="checkbox" id="choiceCheck">
-</td></tr><tr><td>
-Randomly Expend XP:</td><td><input type="checkbox" id="randomExpendXP">
-</td></tr><tr><td>
-Extra XP </td><td> <input type="number" id="extraXPInput" min="0" placeholder="Extra XP">
-</td></tr>
-</table>
+</div>
+<div class="generation-options">
+<label><input type="checkbox" id="reRollCheck"> Ask Reroll Stats</label>
+<label><input type="checkbox" id="careerCheck"> Ask Reroll Career</label>
+<label><input type="checkbox" id="choiceCheck"> Ask Simple Choices</label>
+<label><input type="checkbox" id="randomExpendXP"> Randomly Expend XP</label>
+<label>Extra XP <input type="number" id="extraXPInput" min="0" placeholder="Extra XP"></label>
+</div>
+</fieldset>
+
 <div id="characterPrint">
 <table><tr><td>
 <h3><span title='Your name you can change it later'>Name</span></h3>
@@ -2386,15 +2436,15 @@ Extra XP </td><td> <input type="number" id="extraXPInput" min="0" placeholder="E
 <h3>Trappings</h3>
 <p id="trappingsB"></p>
 </div>
-<input type="button" value="Create PDF" 
+<input type="button" value="Print / Save as PDF"
   id="btPrint" onclick ="createPDF()" />
-<div id="customDialog" class="custom-dialog">
+<div id="customDialog" class="custom-dialog" role="dialog" aria-labelledby="customDialogText">
   <div class="custom-dialog-content">
     <p id="customDialogText"></p>
     <div id="customDialogButtons" class="custom-dialog-buttons"></div>
   </div>
 </div>
-<div id="selectionDialog" class="custom-dialog" style="display: none;">
+<div id="selectionDialog" class="custom-dialog" role="dialog" aria-labelledby="selectionDialogTitle" style="display: none;">
   <div class="custom-dialog-content">
     <p id="selectionDialogTitle">Select an option:</p>
     <form id="selectionForm">
